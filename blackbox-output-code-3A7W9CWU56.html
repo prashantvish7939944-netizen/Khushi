@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Khushi!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            transition: background 0.5s;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+        .container:hover {
+            transform: scale(1.02);
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        button {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s, transform 0.2s;
+        }
+        button:hover {
+            background: #ff3742;
+            transform: scale(1.1);
+        }
+        #proposal {
+            display: none;
+            margin-top: 20px;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2em;
+            animation: float 6s linear infinite;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.2s;
+        }
+        .heart:hover {
+            transform: scale(1.5);
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        .love-meter {
+            margin: 20px 0;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .love-fill {
+            height: 100%;
+            background: #ff4757;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .music-toggle:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        .typing {
+            border-right: 2px solid white;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: white; }
+        }
+    </style>
+</head>
+<body>
+    <div class="music-toggle" onclick="toggleMusic()" title="Toggle Romantic Music">🎵</div>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Happy Valentine's Day, Khushi! 💖</h1>
+        <p>Every moment with you feels like a dream. Your smile lights up my world, and I can't imagine my life without you.</p>
+        <p>Will you make this Valentine's Day even more special?</p>
+        <div class="love-meter">
+            <div class="love-fill" id="loveFill"></div>
+        </div>
+        <p>Interact with the hearts to fill the Love Meter! ❤️</p>
+        <button onclick="revealProposal()">Click to Reveal My Heart</button>
+        <div id="proposal">
+            <h2 id="proposalText">Khushi, Will You Be My Valentine Forever? ❤️</h2>
+            <p id="proposalMessage"></p>
+            <button onclick="goBack()">Back to Start</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="romantic-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        let loveLevel = 0;
+        const maxLove = 10;
+        const sweetMessages = [
+            "You're my everything! 💕",
+            "My heart beats for you! 💓",
+            "Forever yours! 🌹",
+            "You make me smile! 😊",
+            "Love you to the moon and back! 🌙"
+        ];
+
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.onclick = () => {
+                    alert(sweetMessages[Math.floor(Math.random() * sweetMessages.length)]);
+                    loveLevel = Math.min(loveLevel + 1, maxLove);
+                    document.getElementById('loveFill').style.width = (loveLevel / maxLove) * 100 + '%';
+                };
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function revealProposal() {
+            document.getElementById('proposal').style.display = 'block';
+            typeWriter("From the first time I saw you, I knew you were the one. Let's create more beautiful memories together. I love you endlessly!", 'proposalMessage');
+            createConfetti();
+        }
+
+        function typeWriter(text, elementId) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                } else {
+                    element.classList.remove('typing');
+                }
+            }
+            element.classList.add('typing');
+            type();
+        }
+
+        function createConfetti() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '🎉';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function goBack() {
+            document.getElementById('proposal').style.display = 'none';
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+
+        window.onload = createHearts;
+    </script>
+</body>
+</html>
